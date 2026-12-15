@@ -1,8 +1,15 @@
 const fs = require("fs")
-fs.writeFileSync("notes.txt","Hello Node.js")
 
-const data = fs.readFileSync("notes.txt")
-console.log(`read data: ${data}`)
+// Implement CRUD operation using Node.js `fs` module
+// 1. Create a file
+fs.writeFileSync("notes.txt", "Hello Node.js")
 
-fs.appendFileSync("notes.txt","ECE-A")
+// 2. Read the content of the file
+const data = fs.readFileSync("notes.txt", "utf8")
+console.log("Read Data: ", data);
+
+//3. update the content of the file
+fs.appendFileSync("notes.txt", " Hello ECE-B")
+
+// 4. Delete the file
 fs.rmSync("notes.txt")

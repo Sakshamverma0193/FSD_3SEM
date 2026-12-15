@@ -1,18 +1,19 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
 
-const targetFile = path.join(__dirname, "notes.txt");
+const statsInfo = (err, stats) => {
+  if (err) {
+    console.log(err);
+    return;
+  }
+  console.log("Information of [notes.txt]", stats);
+  console.log("Size of the file: ", stats.size, "Bytes");
+  console.log("creation time of the file: ", stats.birthtime.toISOString().split("T")[0]);
+  console.log("modification time of the file: ", stats.mtime.toISOString());
+  console.log("access time of the file: ", stats.atime.toISOString());
+  console.log("change time of the file: ", stats.ctime.toISOString());
 
-fs.stat(targetFile, (err, stats) => {
-    if (err) {
-        console.error("Error reading file stats:", err.message);
-        return;
-    }
-
-    console.log("Information about [notes.txt]:");
-    console.log("- Is File:", stats.isFile());
-    console.log("- Is Directory:", stats.isDirectory());
-    console.log("- Size:", stats.size, "Bytes");
-    console.log("- Created At:", stats.birthtime.toISOString().split("T")[0]);
-    console.log("- Last Modified:", stats.mtime.toISOString().split("T")[0]);
-});
+  console.log("Is this is a file: ", stats.isFile())
+  console.log("Is this is a directory: ", stats.isDirectory())
+  
+}
+fs.stat("notes.txt", statsInfo);

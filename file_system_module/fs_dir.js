@@ -1,16 +1,25 @@
-const fs = require('fs')
+import fs from "fs"
 
-fs.mkdir("./myFolder",(err)=>{
+// create the directory
+fs.mkdir("./myFolder1/myFolder2/myFolder3",{recursive: true}, (err)=>{
     if(err){
         console.log(err);
         return
     }
-    console.log("Folder created");
-    fs.readdir("./myFolder",(err,files)=>{
+    console.log("Directory created successfully");
+    fs.writeFile("./myFolder/script.js", "Hello", (err)=>{
         if(err){
             console.log(err);
             return
         }
-        console.log("Directory Content",files);
+        console.log("File created successfully");
     })
-});
+    fs.readdir("./myFolder", (err, files)=>{
+        if (err){
+            console.log(err);
+            return
+        }
+        console.log("Files: ", files);
+    })
+    
+})

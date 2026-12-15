@@ -1,2 +1,1 @@
-ECE-A
-Hello ECE-A
+Hello
